@@ -1,0 +1,121 @@
+import type { Habit, Task, TimeBlock } from "../types";
+
+export const seedTasks: Task[] = [
+  {
+    id: "t1",
+    title: "Review Q2 marketing strategy deck",
+    completed: true,
+    dueDate: "2026-03-17",
+    priority: "high",
+    createdAt: "2026-03-15T09:00:00Z",
+  },
+  {
+    id: "t2",
+    title: "Sync with design team on new UI components",
+    completed: false,
+    dueDate: "2026-03-17",
+    priority: "high",
+    createdAt: "2026-03-15T10:00:00Z",
+  },
+  {
+    id: "t3",
+    title: "Update project roadmap for stakeholders",
+    completed: false,
+    dueDate: "2026-03-18",
+    priority: "medium",
+    createdAt: "2026-03-16T08:00:00Z",
+  },
+  {
+    id: "t4",
+    title: "Respond to client emails from yesterday",
+    completed: true,
+    dueDate: "2026-03-17",
+    priority: "medium",
+    createdAt: "2026-03-16T11:00:00Z",
+  },
+  {
+    id: "t5",
+    title: "Prepare weekly team standup agenda",
+    completed: false,
+    dueDate: "2026-03-19",
+    priority: "low",
+    createdAt: "2026-03-16T14:00:00Z",
+  },
+];
+
+export const seedHabits: Habit[] = [
+  {
+    id: "h1",
+    name: "Morning Exercise",
+    icon: "🏃",
+    streak: 14,
+    completedToday: true,
+    targetDays: 30,
+    completedDays: 22,
+    color: "blue",
+  },
+  {
+    id: "h2",
+    name: "Read for 30 Minutes",
+    icon: "📚",
+    streak: 7,
+    completedToday: false,
+    targetDays: 30,
+    completedDays: 18,
+    color: "orange",
+  },
+  {
+    id: "h3",
+    name: "Drink 8 Glasses of Water",
+    icon: "💧",
+    streak: 21,
+    completedToday: true,
+    targetDays: 30,
+    completedDays: 25,
+    color: "green",
+  },
+  {
+    id: "h4",
+    name: "Evening Journaling",
+    icon: "✍️",
+    streak: 5,
+    completedToday: false,
+    targetDays: 30,
+    completedDays: 12,
+    color: "purple",
+  },
+];
+
+export const seedTimeBlocks: TimeBlock[] = [
+  {
+    id: "tb1",
+    title: "Deep Work: Feature Development",
+    startTime: "09:00",
+    endTime: "11:00",
+    color: "blue",
+    description: "Focus session — no meetings",
+  },
+  {
+    id: "tb2",
+    title: "Team Standup & Planning",
+    startTime: "11:30",
+    endTime: "12:00",
+    color: "orange",
+    description: "Daily sync with engineering",
+  },
+  {
+    id: "tb3",
+    title: "Lunch Break",
+    startTime: "12:00",
+    endTime: "13:00",
+    color: "green",
+  },
+  {
+    id: "tb4",
+    title: "Client Presentation Prep",
+    startTime: "14:00",
+    endTime: "15:30",
+    color: "purple",
+    description: "Finalize slides and rehearse",
+  },
+];
