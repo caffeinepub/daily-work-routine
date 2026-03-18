@@ -8,10 +8,114 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const UserRole = IDL.Variant({
+  'admin' : IDL.Null,
+  'user' : IDL.Null,
+  'guest' : IDL.Null,
+});
+export const Time = IDL.Int;
+export const WeeklyProgress = IDL.Record({
+  'sessionsPerDay' : IDL.Vec(IDL.Tuple(Time, IDL.Nat)),
+  'hoursPerDay' : IDL.Vec(IDL.Tuple(Time, IDL.Nat)),
+});
+export const UserProfile = IDL.Record({ 'name' : IDL.Text });
+export const Routine = IDL.Record({
+  'id' : IDL.Nat,
+  'name' : IDL.Text,
+  'isActive' : IDL.Bool,
+  'timeOfDay' : IDL.Text,
+});
+export const StudyTarget = IDL.Record({
+  'dailyHours' : IDL.Nat,
+  'focusSubjects' : IDL.Vec(IDL.Text),
+});
+
+export const idlService = IDL.Service({
+  '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+  'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+  'calculateWeeklyProgress' : IDL.Func([], [WeeklyProgress], []),
+  'completeTask' : IDL.Func([IDL.Nat], [], []),
+  'createRoutine' : IDL.Func([IDL.Text, IDL.Text], [IDL.Nat], []),
+  'createTask' : IDL.Func([IDL.Text, IDL.Text, IDL.Opt(Time)], [IDL.Nat], []),
+  'deleteRoutine' : IDL.Func([IDL.Nat], [], []),
+  'deleteTask' : IDL.Func([IDL.Nat], [], []),
+  'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+  'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getCurrentStreak' : IDL.Func([], [IDL.Nat], ['query']),
+  'getRoutineCompletions' : IDL.Func([IDL.Text], [IDL.Vec(IDL.Nat)], ['query']),
+  'getRoutines' : IDL.Func([], [IDL.Vec(Routine)], ['query']),
+  'getUserProfile' : IDL.Func(
+      [IDL.Principal],
+      [IDL.Opt(UserProfile)],
+      ['query'],
+    ),
+  'getWeeklyProgress' : IDL.Func([], [IDL.Opt(WeeklyProgress)], ['query']),
+  'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+  'logStudySession' : IDL.Func([Time, Time, IDL.Text, IDL.Text], [IDL.Nat], []),
+  'markRoutineComplete' : IDL.Func([IDL.Nat, IDL.Text], [], []),
+  'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
+  'setStudyTarget' : IDL.Func([StudyTarget], [], []),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const UserRole = IDL.Variant({
+    'admin' : IDL.Null,
+    'user' : IDL.Null,
+    'guest' : IDL.Null,
+  });
+  const Time = IDL.Int;
+  const WeeklyProgress = IDL.Record({
+    'sessionsPerDay' : IDL.Vec(IDL.Tuple(Time, IDL.Nat)),
+    'hoursPerDay' : IDL.Vec(IDL.Tuple(Time, IDL.Nat)),
+  });
+  const UserProfile = IDL.Record({ 'name' : IDL.Text });
+  const Routine = IDL.Record({
+    'id' : IDL.Nat,
+    'name' : IDL.Text,
+    'isActive' : IDL.Bool,
+    'timeOfDay' : IDL.Text,
+  });
+  const StudyTarget = IDL.Record({
+    'dailyHours' : IDL.Nat,
+    'focusSubjects' : IDL.Vec(IDL.Text),
+  });
+  
+  return IDL.Service({
+    '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+    'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+    'calculateWeeklyProgress' : IDL.Func([], [WeeklyProgress], []),
+    'completeTask' : IDL.Func([IDL.Nat], [], []),
+    'createRoutine' : IDL.Func([IDL.Text, IDL.Text], [IDL.Nat], []),
+    'createTask' : IDL.Func([IDL.Text, IDL.Text, IDL.Opt(Time)], [IDL.Nat], []),
+    'deleteRoutine' : IDL.Func([IDL.Nat], [], []),
+    'deleteTask' : IDL.Func([IDL.Nat], [], []),
+    'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
+    'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getCurrentStreak' : IDL.Func([], [IDL.Nat], ['query']),
+    'getRoutineCompletions' : IDL.Func(
+        [IDL.Text],
+        [IDL.Vec(IDL.Nat)],
+        ['query'],
+      ),
+    'getRoutines' : IDL.Func([], [IDL.Vec(Routine)], ['query']),
+    'getUserProfile' : IDL.Func(
+        [IDL.Principal],
+        [IDL.Opt(UserProfile)],
+        ['query'],
+      ),
+    'getWeeklyProgress' : IDL.Func([], [IDL.Opt(WeeklyProgress)], ['query']),
+    'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
+    'logStudySession' : IDL.Func(
+        [Time, Time, IDL.Text, IDL.Text],
+        [IDL.Nat],
+        [],
+      ),
+    'markRoutineComplete' : IDL.Func([IDL.Nat, IDL.Text], [], []),
+    'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
+    'setStudyTarget' : IDL.Func([StudyTarget], [], []),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };

@@ -10,7 +10,47 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
-export interface _SERVICE {}
+export interface Routine {
+  'id' : bigint,
+  'name' : string,
+  'isActive' : boolean,
+  'timeOfDay' : string,
+}
+export interface StudyTarget {
+  'dailyHours' : bigint,
+  'focusSubjects' : Array<string>,
+}
+export type Time = bigint;
+export interface UserProfile { 'name' : string }
+export type UserRole = { 'admin' : null } |
+  { 'user' : null } |
+  { 'guest' : null };
+export interface WeeklyProgress {
+  'sessionsPerDay' : Array<[Time, bigint]>,
+  'hoursPerDay' : Array<[Time, bigint]>,
+}
+export interface _SERVICE {
+  '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
+  'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
+  'calculateWeeklyProgress' : ActorMethod<[], WeeklyProgress>,
+  'completeTask' : ActorMethod<[bigint], undefined>,
+  'createRoutine' : ActorMethod<[string, string], bigint>,
+  'createTask' : ActorMethod<[string, string, [] | [Time]], bigint>,
+  'deleteRoutine' : ActorMethod<[bigint], undefined>,
+  'deleteTask' : ActorMethod<[bigint], undefined>,
+  'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
+  'getCallerUserRole' : ActorMethod<[], UserRole>,
+  'getCurrentStreak' : ActorMethod<[], bigint>,
+  'getRoutineCompletions' : ActorMethod<[string], Array<bigint>>,
+  'getRoutines' : ActorMethod<[], Array<Routine>>,
+  'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
+  'getWeeklyProgress' : ActorMethod<[], [] | [WeeklyProgress]>,
+  'isCallerAdmin' : ActorMethod<[], boolean>,
+  'logStudySession' : ActorMethod<[Time, Time, string, string], bigint>,
+  'markRoutineComplete' : ActorMethod<[bigint, string], undefined>,
+  'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
+  'setStudyTarget' : ActorMethod<[StudyTarget], undefined>,
+}
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];
 export declare const idlFactory: IDL.InterfaceFactory;

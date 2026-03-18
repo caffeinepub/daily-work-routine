@@ -1,24 +1,31 @@
-# Daily Work Routine
+# StudySync — Categorized Routine Tracker
 
 ## Current State
-New project with no existing application files.
+App has a StudyDashboard with study targets, task management, session logging, streak tracking, and a today's routines section. Routines are a flat list with name and time-of-day.
 
 ## Requested Changes (Diff)
 
 ### Add
-- Dashboard with welcome header, date display
-- Task management: add/complete/delete tasks with due dates
-- Habit tracking: daily habits with streaks and progress rings
-- Time blocks: schedule time slots throughout the workday
-- Weekly progress overview with KPIs and bar chart
-- Navigation: Dashboard, Tasks, Habits, Timeline, Reports views
+- A new dedicated **Routines** view/page accessible from sidebar
+- **Categories** for routines: Tasks, Exercise, Prayer/Namaz, Regular Routines — each shown as a distinct card/section
+- Ability to add new routine items inside each category
+- **Time target** field per routine item (minutes + seconds)
+- Timer or target display showing the time goal per routine
+- Checkbox to mark each routine item complete for the day
+- Progress indicator per category (e.g., 2/5 completed)
 
 ### Modify
-- N/A (new project)
+- Sidebar navigation: add "Routines" nav item
+- Backend: add `category` and `targetMinutes`/`targetSeconds` fields to Routine type
+- createRoutine to accept category and time target
 
 ### Remove
-- N/A (new project)
+- Nothing removed
 
 ## Implementation Plan
-1. Backend: store tasks (title, done, dueDate), habits (name, icon, completions), time blocks (title, startTime, endTime, color)
-2. Frontend: full dashboard with 3-column grid (tasks, habits, time blocks), weekly progress section, nav tabs
+1. Update backend Routine type to include `category: Text` and `targetSeconds: Nat`
+2. Update createRoutine to accept category and targetSeconds
+3. Add RoutinesView frontend component with 4 category cards
+4. Each category card: list routines, add button, completion checkboxes, time targets
+5. Wire to backend createRoutine / getRoutines / markRoutineComplete / deleteRoutine
+6. Add Routines to sidebar nav
